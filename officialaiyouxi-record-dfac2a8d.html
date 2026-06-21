@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 心之所向</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #fbfaf8;
+            color: #2b2b2b;
+            font-family: 'Georgia', 'Times New Roman', 'Songti SC', 'SimSun', serif;
+            line-height: 1.8;
+            padding: 2rem 1.2rem 4rem;
+            min-height: 100vh;
+        }
+        .page {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .hero {
+            padding: 2rem 0 1.5rem;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #1e1e1e;
+            margin-bottom: 0.25rem;
+        }
+        .sub {
+            font-size: 0.9rem;
+            color: #8a8580;
+            border-bottom: 1px solid #e5e0db;
+            padding-bottom: 1.2rem;
+            margin-top: 0.3rem;
+        }
+        .sub i {
+            font-style: normal;
+            background: #edeae5;
+            padding: 0.1rem 0.6rem;
+            border-radius: 2px;
+        }
+        .intro {
+            font-size: 1.1rem;
+            color: #3d3d3d;
+            margin: 1.8rem 0 1.2rem;
+            padding-left: 0.5rem;
+            border-left: 3px solid #b7aca1;
+        }
+        .intro p {
+            margin-bottom: 0.4rem;
+        }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin: 2.2rem 0 1rem;
+            color: #1f1f1f;
+            border-bottom: 1px dashed #d6d0c9;
+            padding-bottom: 0.3rem;
+            letter-spacing: 1px;
+        }
+        .section-title small {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: #9c958e;
+            margin-left: 0.5rem;
+        }
+        p {
+            margin-bottom: 1.4rem;
+            text-align: justify;
+            word-break: break-word;
+        }
+        .pull-quote {
+            background: #f4f1ed;
+            padding: 1.2rem 1.8rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+            font-style: italic;
+            color: #3f3a35;
+            border-left: 5px solid #bba99a;
+            font-size: 1rem;
+        }
+        .pull-quote::before {
+            content: "“";
+            font-size: 2.2rem;
+            color: #a69788;
+            margin-right: 0.2rem;
+            vertical-align: -0.4rem;
+        }
+        .pull-quote::after {
+            content: "”";
+            font-size: 2.2rem;
+            color: #a69788;
+            vertical-align: -0.2rem;
+            margin-left: 0.2rem;
+        }
+        .access-line {
+            background: #f9f6f2;
+            padding: 1.5rem 1.8rem;
+            margin: 2.4rem 0 1.8rem;
+            border: 1px solid #e3ddd6;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1rem;
+        }
+        .access-line a {
+            color: #3b352f;
+            text-decoration: none;
+            border-bottom: 1px solid #b7a392;
+            padding-bottom: 0.1rem;
+            font-weight: 500;
+            transition: border 0.15s;
+        }
+        .access-line a:hover {
+            border-bottom: 2px solid #785e4b;
+            color: #1f1a15;
+        }
+        .faq-mini {
+            margin: 2.2rem 0 1rem;
+        }
+        .faq-item {
+            margin-bottom: 1.4rem;
+        }
+        .faq-q {
+            font-weight: 500;
+            color: #2d2a26;
+            margin-bottom: 0.2rem;
+            font-size: 1.05rem;
+        }
+        .faq-q::before {
+            content: "▸ ";
+            color: #9b8b7c;
+        }
+        .faq-a {
+            padding-left: 1.2rem;
+            color: #4f4a44;
+            font-size: 0.95rem;
+            border-left: 2px dotted #d6cdc2;
+        }
+        .footer-note {
+            margin-top: 3.2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2dbd3;
+            font-size: 0.82rem;
+            color: #7d7670;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+        .footer-note a {
+            color: #5f554b;
+            text-decoration: none;
+            border-bottom: 1px dotted #b3a79b;
+        }
+        a:focus-visible {
+            outline: 2px solid #a08c7a;
+            outline-offset: 2px;
+        }
+        @media (max-width: 480px) {
+            body { padding: 1.2rem 0.9rem 3rem; }
+            .hero h1 { font-size: 1.8rem; }
+            .pull-quote { padding: 1rem 1.2rem; }
+            .access-line { padding: 1.2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>爱游戏</h1>
+        <div class="sub">一则关于「玩」的朴素笔记 · <i>置身其中的松弛</i></div>
+    </div>
+
+    <div class="intro">
+        <p>游戏从来不只是消遣。它是童年午后追着影子奔跑的专注，也是成年后与三两好友围坐一角的轻声笑语。我们谈论爱游戏，其实是在谈论如何保留心里那块柔软、好奇又认真的角落。</p>
+    </div>
+
+    <div class="section-title">为什么是「爱游戏」<small>而非爱“玩”</small></div>
+    <p>“玩”这个字似乎总带着一点漫不经心，但爱游戏不同。它包含一种主动的投入——你愿意为一段虚拟旅程付出时间、情绪，甚至反复琢磨某个关卡里的细节。就像用心煮一餐饭、读一本旧书，爱游戏是一种值得珍视的日常仪式。许多人把自己称作“爱游戏的人”，背后是对创作与互动的深层认同：在规则与想象之间，我们找到了自己的节奏。</p>
+
+    <div class="pull-quote">游戏是一面安静的镜子，照出我们如何对待未知的挑战，也照出我们怎样安放自己的胜负心。</div>
+
+    <div class="section-title">不止于屏幕</div>
+    <p>在<a href="https://officialaiyouxi.com.cn">爱游戏</a>这个小小园地里，你能看到关于游戏最朴素的记录——不是评测，不是攻略，而是那些被某个画面、某段音乐或某个角色触动后的碎念。有人因为一款解谜游戏重新开始画画，有人因为一句台词而给老友写了一封长信。爱游戏，最终爱的是这些由游戏延伸出的、属于真实生活的涟漪。</p>
+
+    <p>一个经典的回合制战棋，也许比某些开放世界更让人患得患失；一款文字冒险，可能比一部电影更让人久久不言。这里不追逐热点，不制造焦虑，只把“爱游戏”这三个字拆解成具体的、温暖的日常片段。</p>
+
+    <div class="section-title">FAQ 摘要 · 一些常见的好奇</div>
+    <div class="faq-mini">
+        <div class="faq-item">
+            <div class="faq-q">爱游戏这个站点主要关注什么？</div>
+            <div class="faq-a">它像一个安静的书架，存放关于游戏的个人随笔、片段感悟和偶尔的怀旧。没有排行榜，没有广告，只有真诚的讲述。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">文章风格是偏评测还是偏情感？</div>
+            <div class="faq-a">更接近“读后感”。作者更在意游戏带来的情绪余韵与思考，而非参数、数值或通关效率。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">非玩家可以看吗？</div>
+            <div class="faq-a">当然。如果你对“为什么有人会为一个虚拟世界投入感情”感到好奇，这里或许会给你一个温柔的回答。</div>
+        </div>
+    </div>
+
+    <div class="access-line">
+        🌿 若你也有过被某个游戏深深打动的瞬间，不妨去 <a href="https://officialaiyouxi.com.cn">爱游戏</a> 坐坐。静下心，读一篇，或许能找回最初那种单纯的喜欢。
+    </div>
+
+    <p>很多年后，我们可能忘记按键组合、忘记BOSS的名字，却还记得某个黄昏的阳光透过窗帘洒在屏幕上，和那时心里踏实的快乐。这就是爱游戏最朴素的模样——不炫耀，不攀比，只与自己和解。</p>
+
+    <div class="footer-note">
+        <span>写于一个安静的周末 · 献给所有认真对待游戏的人</span><br>
+        <span style="font-size:0.75rem; letter-spacing:0.5px;">阅读更多 · <a href="https://officialaiyouxi.com.cn">爱游戏</a></span>
+    </div>
+</div>
+</body>
+</html>
