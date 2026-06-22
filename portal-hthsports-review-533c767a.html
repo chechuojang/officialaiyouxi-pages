@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>简明指南 · 华体会</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #f9e4d4 0%, #f2ccb0 60%, #ecc1a2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+      color: #3b2d24;
+    }
+
+    .page-wrapper {
+      max-width: 1020px;
+      width: 100%;
+    }
+
+    /* --- 主卡片容器 --- */
+    .content-card {
+      background: #fffcf9;
+      border-radius: 32px;
+      box-shadow: 0 12px 28px rgba(90, 60, 40, 0.12), 0 4px 12px rgba(0,0,0,0.04);
+      padding: 2.5rem 2.5rem 3rem;
+      transition: all 0.2s ease;
+    }
+
+    /* --- Hero 区域 --- */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #f0e2d6;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #4d362a;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .subhead {
+      font-size: 1rem;
+      color: #7a6252;
+      background: #f2e7de;
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      letter-spacing: 0.02em;
+      font-weight: 400;
+    }
+
+    /* --- 信息卡片网格 --- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin: 2.2rem 0 2rem;
+    }
+
+    .info-item {
+      background: #faf3ec;
+      border-radius: 24px;
+      padding: 1.5rem 1.6rem;
+      transition: background 0.15s;
+    }
+
+    .info-item:hover {
+      background: #f5e9df;
+    }
+
+    .info-item h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #4f382b;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-item p {
+      font-size: 0.95rem;
+      color: #5c4537;
+      margin-bottom: 0.3rem;
+    }
+
+    .info-item .tag {
+      display: inline-block;
+      background: #e6d4c6;
+      padding: 0.15rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: #4f3729;
+      margin-top: 0.5rem;
+    }
+
+    /* --- 适合人群 --- */
+    .audience-section {
+      background: #fdf7f2;
+      border-radius: 24px;
+      padding: 1.6rem 1.8rem;
+      margin: 1.8rem 0 2rem;
+    }
+
+    .audience-section h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #4d362a;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .audience-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1rem;
+    }
+
+    .audience-item {
+      background: #f0e2d6;
+      padding: 0.3rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: #3f2d22;
+      font-weight: 400;
+    }
+
+    /* --- 自然链接段落 --- */
+    .link-paragraph {
+      background: #f9f1e9;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      margin: 1.8rem 0;
+    }
+
+    .link-paragraph p {
+      font-size: 1rem;
+      color: #4a382e;
+      margin-bottom: 0.6rem;
+    }
+
+    .link-paragraph a {
+      color: #b45f3a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .link-paragraph a:hover {
+      border-bottom-color: #b45f3a;
+    }
+
+    /* --- 提示 / FAQ 摘要 --- */
+    .hint-box {
+      background: #f5ece4;
+      border-left: 4px solid #c99b7a;
+      border-radius: 20px;
+      padding: 1.4rem 1.8rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .hint-box h4 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #4d372b;
+      margin-bottom: 0.6rem;
+    }
+
+    .hint-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .hint-box ul li {
+      padding: 0.3rem 0;
+      font-size: 0.92rem;
+      color: #544034;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+
+    .hint-box ul li::before {
+      content: "·";
+      color: #b87a5a;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* --- 按钮感链接（用于次要动作）--- */
+    .button-link-wrapper {
+      text-align: right;
+      margin-top: 1.2rem;
+    }
+
+    .button-link {
+      display: inline-block;
+      background: #e7d4c4;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      color: #4d362a;
+      text-decoration: none;
+      font-weight: 450;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .button-link:hover {
+      background: #dcc3ae;
+      transform: scale(0.98);
+    }
+
+    /* --- 响应式细节 --- */
+    @media (max-width: 700px) {
+      .content-card {
+        padding: 1.8rem 1.2rem 2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .info-item {
+        padding: 1.2rem 1.2rem;
+      }
+
+      .audience-section {
+        padding: 1.2rem;
+      }
+
+      .link-paragraph {
+        padding: 1.2rem 1.2rem;
+      }
+
+      .hint-box {
+        padding: 1rem 1.2rem;
+      }
+
+      .button-link-wrapper {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .info-item h3 {
+        font-size: 1rem;
+      }
+
+      .audience-list {
+        gap: 0.5rem;
+      }
+    }
+
+    /* footer 小字 */
+    .footnote {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #8c7563;
+      border-top: 1px solid #ebdbcf;
+      padding-top: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="content-card">
+
+    <!-- hero -->
+    <div class="hero">
+      <h1>华体会 · 简明指南</h1>
+      <div class="subhead">从一处熟悉的起点，慢慢了解</div>
+    </div>
+
+    <!-- 用途卡片（信息卡片式） -->
+    <div class="card-grid">
+      <div class="info-item">
+        <h3>📋 信息聚合</h3>
+        <p>浏览平台动态、活动安排与日常公告，不必在多个页面之间反复跳转。</p>
+        <span class="tag">日常使用</span>
+      </div>
+      <div class="info-item">
+        <h3>🔄 账户管理</h3>
+        <p>查看个人资料、偏好设置以及安全相关的更新提醒，保持信息同步。</p>
+        <span class="tag">基础功能</span>
+      </div>
+      <div class="info-item">
+        <h3>📅 内容更新</h3>
+        <p>定期发布的专题与通知都集中在同一处，方便按时间线回顾。</p>
+        <span class="tag">浏览习惯</span>
+      </div>
+      <div class="info-item">
+        <h3>🔔 通知提醒</h3>
+        <p>重要消息会以温和的方式送达，不会错过，也不必被频繁打扰。</p>
+        <span class="tag">体验优化</span>
+      </div>
+    </div>
+
+    <!-- 适合人群 -->
+    <div class="audience-section">
+      <h2>适合这样的人群</h2>
+      <div class="audience-list">
+        <span class="audience-item">希望保持信息有序的访客</span>
+        <span class="audience-item">习惯在一个地方完成日常浏览的人</span>
+        <span class="audience-item">对简洁界面有好感的使用者</span>
+        <span class="audience-item">想要快速了解近期动态的朋友</span>
+        <span class="audience-item">偶尔登录、不想被复杂流程困扰的人</span>
+      </div>
+    </div>
+
+    <!-- 自然链接段落（核心 a 标签） -->
+    <div class="link-paragraph">
+      <p>如果你正在寻找一个信息集中、界面沉静的线上空间，不妨从 <a href="https://portal-hthsports.com">华体会</a> 开始。这里没有繁复的层级，首页即核心：公告、个人工具与内容更新都围绕日常需求展开。你不需要事先阅读说明，也无需记住操作路径——打开页面，重点自然在前。</p>
+      <p>页面以浅暖色为基调，信息以卡片形式呈现，每块内容独立又彼此关联。对初次接触的人来说，这样的布局往往能降低认知负担，让注意力更集中。</p>
+      <div class="button-link-wrapper">
+        <a href="https://portal-hthsports.com" class="button-link">华体会</a>
+      </div>
+    </div>
+
+    <!-- 提示 / FAQ 摘要 -->
+    <div class="hint-box">
+      <h4>一些简单的提醒</h4>
+      <ul>
+        <li>页面加载后，主要功能入口都在首屏范围，无需频繁滚动。</li>
+        <li>若想快速定位某类信息，可以留意顶部的分类标签。</li>
+        <li>账户相关页面采用独立视图，操作后会自动返回主内容区。</li>
+        <li>没有弹窗广告或强制跳转，浏览节奏可由你自己控制。</li>
+      </ul>
+    </div>
+
+    <!-- 收束文字 -->
+    <div class="footnote">
+      保持简单，保持清晰 · 一个平实的线上起点
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
