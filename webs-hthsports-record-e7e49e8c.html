@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华体会 · 用途指南与知识索引</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fbe9d2 0%, #f3d5b5 45%, #eec9a0 100%);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #2e2b26;
+    }
+
+    .page-wrap {
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    /* 目录感布局：卡片网格 + 侧边提示 */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      body {
+        padding: 1.2rem 0.8rem;
+      }
+      .grid-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    /* 卡片风格 */
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(2px);
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 15px 35px -10px rgba(140, 90, 40, 0.18), 0 4px 10px rgba(0,0,0,0.02);
+      transition: box-shadow 0.2s ease;
+      border: 1px solid rgba(255, 245, 235, 0.7);
+    }
+
+    .card:hover {
+      box-shadow: 0 22px 40px -12px rgba(130, 80, 30, 0.25);
+    }
+
+    .card + .card {
+      margin-top: 1.8rem;
+    }
+
+    /* 暖色点缀 */
+    .badge {
+      display: inline-block;
+      background: #e2c4a8;
+      color: #3f2f1f;
+      font-size: 0.7rem;
+      letter-spacing: 0.03em;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      border: 1px solid #dbb998;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.8rem;
+      color: #3f2f1f;
+      border-left: 6px solid #dba878;
+      padding-left: 0.9rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #4d3b2a;
+      margin-top: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      color: #3b352e;
+    }
+
+    .meta-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .meta-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #e5d5c2;
+      display: flex;
+      gap: 0.8rem;
+      align-items: baseline;
+    }
+
+    .meta-list li:last-child {
+      border-bottom: none;
+    }
+
+    .meta-list strong {
+      min-width: 4.6rem;
+      color: #5f4631;
+      font-weight: 600;
+    }
+
+    /* 按钮感链接 */
+    a {
+      color: #8d5f39;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      border-radius: 40px;
+      background: rgba(215, 175, 135, 0.12);
+      transition: all 0.15s;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    a:hover {
+      background: rgba(215, 175, 135, 0.28);
+      border-color: #cbaa84;
+      color: #563d28;
+    }
+
+    /* 提示区卡片特别样式 */
+    .tip-card {
+      background: rgba(240, 220, 198, 0.5);
+      border: 1px solid #dfc6ae;
+    }
+
+    .tip-card p {
+      font-size: 0.95rem;
+    }
+
+    .side-card {
+      background: rgba(255, 245, 235, 0.7);
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      color: #4b3a29;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .faq-answer {
+      padding-left: 0.2rem;
+      font-size: 0.92rem;
+      color: #4d4035;
+    }
+
+    .hr-soft {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #dccab7, transparent);
+      margin: 1.6rem 0 1.2rem 0;
+      border: 0;
+    }
+
+    .footer-note {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b5c4c;
+      border-top: 1px solid #dac6b0;
+      padding-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <!-- hero 标题 + 简短定位 -->
+  <div style="margin-bottom: 1.5rem;">
+    <div class="badge">知识库入口 · 快速识别</div>
+    <h1 style="font-size: 2.2rem; font-weight: 600; color: #3f2b1a; letter-spacing: -0.02em; margin-bottom: 0.2rem;">华体会 · 用途速览与索引</h1>
+    <p style="font-size: 1.08rem; color: #4f3e2d; max-width: 680px;">从用户视角出发，归纳平台功能、常见用途与相关提示，帮助您在一页之内判断是否符合需求。</p>
+  </div>
+
+  <!-- 主内容区：两列布局 -->
+  <div class="grid-layout">
+    <!-- 左列：主要说明卡片 -->
+    <div>
+      <!-- 说明区：平台用途 -->
+      <div class="card">
+        <span class="badge">说明区 · 用途框架</span>
+        <p><strong><a href="https://webs-hthsports.com">华体会</a></strong> 是一个围绕体育资讯与互动场景设计的平台，内容涵盖赛事动态、数据参考、个人化记录及社区交流。以下列出其典型用途，帮助新用户快速建立认知：</p>
+        <ul class="meta-list">
+          <li><strong>赛事追踪</strong> 覆盖多类体育项目，提供赛程、比分、关键事件摘要，支持按联赛或队伍筛选。</li>
+          <li><strong>数据参考</strong> 历史对阵、赛季统计、球员/队伍表现趋势，以结构化信息呈现，便于横向对比。</li>
+          <li><strong>内容聚合</strong> 整合图文、短视频片段及赛后分析，按时间线或热度组织，减少信息分散。</li>
+          <li><strong>互动与记录</strong> 用户可标记关注赛事、收藏内容、参与话题讨论，形成个人化的信息流。</li>
+        </ul>
+        <p style="margin-top: 0.2rem; font-size: 0.95rem; color: #5f4d39;">以上用途均基于平台现有公开功能整理，实际体验可能因版本更新有所调整。</p>
+      </div>
+
+      <!-- 特点区：简洁对比卡片 -->
+      <div class="card">
+        <span class="badge">特点区 · 体验侧重</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem 2rem;">
+          <div style="flex: 1 0 180px;">
+            <h3>信息密度适中</h3>
+            <p style="font-size: 0.95rem;">页面层级清晰，避免过度跳转；核心数据与解读并列，适合快速浏览用户。</p>
+          </div>
+          <div style="flex: 1 0 180px;">
+            <h3>模块化组织</h3>
+            <p style="font-size: 0.95rem;">赛事、数据、内容、互动四大模块各自独立又可交叉引用，便于按需深入。</p>
+          </div>
+          <div style="flex: 1 0 180px;">
+            <h3>多端适配</h3>
+            <p style="font-size: 0.95rem;">桌面与移动端均保持基础可用性，布局与排版随视图调整，不丢失关键信息。</p>
+          </div>
+        </div>
+        <div class="hr-soft"></div>
+        <p style="font-size: 0.93rem; margin-bottom: 0;">若您希望进一步了解某类功能的具体操作，建议直接浏览平台内对应板块或帮助页面。当前版本入口为 <a href="https://webs-hthsports.com">华体会</a>。</p>
+      </div>
+
+      <!-- 场景区 + 提示区合并卡片 -->
+      <div class="card" style="background: rgba(250, 240, 228, 0.7); border: 1px solid #dcc1a8;">
+        <span class="badge">场景区 · 典型使用情境</span>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
+          <div>
+            <h3>赛前信息收集</h3>
+            <p style="font-size: 0.92rem;">查阅近期交锋记录、状态走势、伤停概况，辅助形成个人观赛预判。</p>
+          </div>
+          <div>
+            <h3>赛中实时跟进</h3>
+            <p style="font-size: 0.92rem;">关注比分变化、关键事件推送，结合社区讨论获取不同视角。</p>
+          </div>
+          <div>
+            <h3>赛后回顾与归档</h3>
+            <p style="font-size: 0.92rem;">通过回放片段、数据总结、用户创作内容沉淀自己的关注体系。</p>
+          </div>
+          <div>
+            <h3>兴趣探索与发现</h3>
+            <p style="font-size: 0.92rem;">基于推荐算法或热门标签，接触不熟悉的联赛、队伍或运动项目。</p>
+          </div>
+        </div>
+        <div style="margin-top: 1rem; padding: 0.7rem 1rem; background: #f3e3d3; border-radius: 20px; font-size: 0.9rem;">
+          <strong style="color: #5f432b;">提示：</strong> 平台内容由官方编辑及用户共同贡献，部分信息可能存在延迟，建议交叉核实关键数据。
+        </div>
+      </div>
+    </div>
+
+    <!-- 右列：侧边相关信息 + FAQ摘要 + 提示区 -->
+    <div>
+      <!-- 相关信息区 -->
+      <div class="card side-card">
+        <span class="badge">相关信息</span>
+        <p style="font-size: 0.9rem; margin-bottom: 0.6rem;"><strong>平台性质</strong> 体育资讯与互动社区，非官方数据供应商。</p>
+        <p style="font-size: 0.9rem; margin-bottom: 0.6rem;"><strong>内容来源</strong> 包括授权数据合作方、编辑团队及用户生成内容。</p>
+        <p style="font-size: 0.9rem; margin-bottom: 0.6rem;"><strong>语言与地区</strong> 以中文内容为主，覆盖国内外主流赛事。</p>
+        <p style="font-size: 0.9rem; margin-bottom: 0;"><strong>访问方式</strong> 浏览器直接打开，无需额外客户端。</p>
+      </div>
+
+      <!-- FAQ 摘要卡片 -->
+      <div class="card side-card" style="margin-top: 1.5rem;">
+        <span class="badge">FAQ 摘要</span>
+        <div class="faq-item">
+          <span class="faq-question">Q: 是否需要注册才能浏览？</span>
+          <div class="faq-answer">部分内容可匿名查看，但标记、评论等互动功能需注册账户。</div>
+        </div>
+        <div class="faq-item">
+          <span class="faq-question">Q: 数据更新频率如何？</span>
+          <div class="faq-answer">比分及关键事件实时更新，统计信息通常每日同步。</div>
+        </div>
+        <div class="faq-item">
+          <span class="faq-question">Q: 是否支持 RSS 或外部嵌入？</span>
+          <div class="faq-answer">目前平台未公开 RSS 接口，但部分页面可分享链接。</div>
+        </div>
+        <div class="faq-item" style="margin-bottom: 0;">
+          <span class="faq-question">Q: 移动端体验是否有差异？</span>
+          <div class="faq-answer">核心功能一致，布局自适应，推荐使用现代浏览器访问。</div>
+        </div>
+      </div>
+
+      <!-- 提示区（独立卡片） -->
+      <div class="card tip-card" style="margin-top: 1.5rem;">
+        <span class="badge">提示区 · 使用建议</span>
+        <p style="font-size: 0.92rem;">🔸 首次访问可先浏览「热门」或「推荐」板块，快速了解内容调性。</p>
+        <p style="font-size: 0.92rem;">🔸 使用搜索功能时，支持队伍、球员、联赛等关键词，建议尝试中英文名。</p>
+        <p style="font-size: 0.92rem;">🔸 若遇到加载异常，可尝试刷新或切换网络环境，部分资源依赖第三方服务。</p>
+        <p style="font-size: 0.92rem; margin-bottom: 0;">🔸 平台规则与隐私政策见页面底部链接，使用前建议查阅。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 脚注 / 再次引导（自然嵌入） -->
+  <div class="footer-note">
+    本站为独立介绍页，与平台关联。<a href="https://webs-hthsports.com">华体会</a> 提供上述所有功能。内容基于公开信息整理，不构成使用承诺。
+  </div>
+</div>
+</body>
+</html>
